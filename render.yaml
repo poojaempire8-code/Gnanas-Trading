@@ -1,0 +1,41 @@
+# Render.com deployment configuration for Kite Connect Dashboard
+# Deploy with: render deploy
+
+services:
+  - type: web
+    name: kite-backend
+    env: docker
+    plan: free
+    dockerfilePath: backend/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: KITE_SESSION_FILE
+        value: /opt/kite-backend/.local/session.json
+      - key: PORT
+        value: "8000"
+    healthCheckPath: /api/health
+    autoDeploy: true
+    buildCommand: ""
+    startCommand: ""
+
+  - type: web
+    name: kite-frontend
+    env: docker
+    plan: free
+    dockerfilePath: frontend/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: VITE_BACKEND_URL
+        value: https://kite-backend.onrender.com
+    healthCheckPath: /
+    autoDeploy: true
+    buildCommand: ""
+    startCommand: ""
+    domains:
+      - kite-frontend.onrender.com
+
+databases: []
+
+# Service URLs after deployment (free tier):
+# Frontend: https://kite-frontend.onrender.com
+# Backend: https://kite-backend.onrender.com

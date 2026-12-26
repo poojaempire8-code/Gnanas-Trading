@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+frontend/.npm-cache/
+dist/
+.env
+backend/.local/
+credentials.txt
+
